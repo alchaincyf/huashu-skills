@@ -19,11 +19,15 @@ PROJECT_NAME = PROJECT_DIR.name
 SESSION_NAME = f"swarm-{PROJECT_NAME}"
 
 
-def run_cmd(cmd, cwd=None):
-    """运行shell命令，返回输出"""
+HOST = "127.0.0.1"  # 只听本机，局域网里的其他机器连不上
+ALLOWED_HOSTS = {f"localhost:{PORT}", f"127.0.0.1:{PORT}"}
+
+
+def run_cmd(args, cwd=None):
+    """运行命令（参数列表，不经过shell，用户输入里的引号、$()、反引号都只是普通文字），返回输出"""
     try:
         result = subprocess.run(
-            cmd, shell=True, capture_output=True, text=True,
+            args, capture_output=True, text=True,
             cwd=cwd or str(PROJECT_DIR), timeout=10
         )
         return result.stdout.strip()
@@ -31,16 +35,27 @@ def run_cmd(cmd, cwd=None):
         return f"error: {e}"
 
 
+def run_ok(args, cwd=None):
+    """运行命令，只看是否成功"""
+    try:
+        return subprocess.run(
+            args, capture_output=True, cwd=cwd or str(PROJECT_DIR), timeout=10
+        ).returncode == 0
+    except Exception:
+        return False
+
+
 def get_status():
     """获取蜂群完整状态"""
     # tmux状态
-    tmux_running = run_cmd(f"tmux has-session -t {SESSION_NAME} 2>/dev/null && echo 'yes' || echo 'no'")
+    tmux_running = "yes" if run_ok(["tmux", "has-session", "-t", SESSION_NAME]) else "no"
     pane_count = 0
     if tmux_running == "yes":
-        pane_count = int(run_cmd(f"tmux list-panes -t {SESSION_NAME} 2>/dev/null | wc -l").strip() or "0")
+        panes = run_cmd(["tmux", "list-panes", "-t", SESSION_NAME])
+        pane_count = len(panes.splitlines()) if panes and not panes.startswith("error:") else 0
 
     # git log
-    git_log = run_cmd("git log --oneline --all -30")
+    git_log = run_cmd(["git", "log", "--oneline", "--all", "-30"])
 
     # TASKS.md
     tasks_file = PROJECT_DIR / "TASKS.md"
@@ -67,7 +82,7 @@ def get_status():
     for d in sorted(PROJECT_DIR.parent.glob(f"{PROJECT_NAME}-agent-*")):
         if d.is_dir():
             agent_num = d.name.split("-")[-1]
-            last_commit = run_cmd("git log --oneline -1", cwd=str(d))
+            last_commit = run_cmd(["git", "log", "--oneline", "-1"], cwd=str(d))
             worktrees.append({
                 "id": agent_num,
                 "dir": str(d),
@@ -123,9 +138,9 @@ def send_human_input(message):
     hi_file = PROJECT_DIR / "HUMAN_INPUT.md"
     hi_file.write_text(f"# 人类指令 - {ts}\n\n{message}\n")
 
-    run_cmd("git add HUMAN_INPUT.md")
-    run_cmd(f'git commit -m "HUMAN: {message[:50]}"')
-    run_cmd("git push origin main 2>/dev/null || true")
+    run_cmd(["git", "add", "HUMAN_INPUT.md"])
+    run_cmd(["git", "commit", "-m", f"HUMAN: {message[:50]}"])
+    run_cmd(["git", "push", "origin", "main"])
     return {"ok": True, "message": message}
 
 
@@ -711,7 +726,11 @@ async function sendInput() {
 async function stopSwarm() {
   if (!confirm('确定要停止所有agent吗？')) return;
   try {
-    const res = await fetch('/api/stop', {method: 'POST'});
+    const res = await fetch('/api/stop', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: '{}'
+    });
     const data = await res.json();
     showToast(data.message || 'Stopped');
     setTimeout(fetchStatus, 1000);
@@ -732,7 +751,29 @@ class DashboardHandler(http.server.BaseHTTPRequestHandler):
     def log_message(self, format, *args):
         pass  # 静默日志
 
+    def host_ok(self):
+        """挡住 DNS rebinding：只认 localhost / 127.0.0.1 加本端口"""
+        if self.headers.get("Host", "") in ALLOWED_HOSTS:
+            return True
+        self.send_response(403)
+        self.end_headers()
+        return False
+
+    def post_ok(self):
+        """挡住跨站请求：别的网页能发的「简单请求」不是 application/json；Origin 有就必须是自己"""
+        ctype = self.headers.get("Content-Type", "").split(";")[0].strip().lower()
+        origin = self.headers.get("Origin")
+        if ctype == "application/json" and (
+            origin is None or origin in {f"http://{h}" for h in ALLOWED_HOSTS}
+        ):
+            return True
+        self.send_response(403)
+        self.end_headers()
+        return False
+
     def do_GET(self):
+        if not self.host_ok():
+            return
         if self.path == "/api/status":
             self.send_json(get_status())
         elif self.path == "/" or self.path == "/index.html":
@@ -745,6 +786,8 @@ class DashboardHandler(http.server.BaseHTTPRequestHandler):
             self.end_headers()
 
     def do_POST(self):
+        if not self.host_ok() or not self.post_ok():
+            return
         content_length = int(self.headers.get("Content-Length", 0))
         body = self.rfile.read(content_length).decode() if content_length else "{}"
 
@@ -759,7 +802,7 @@ class DashboardHandler(http.server.BaseHTTPRequestHandler):
         elif self.path == "/api/stop":
             try:
                 skill_dir = Path(__file__).parent.parent
-                run_cmd(f"bash {skill_dir}/scripts/stop_swarm.sh {PROJECT_DIR}")
+                run_cmd(["bash", str(skill_dir / "scripts" / "stop_swarm.sh"), str(PROJECT_DIR)])
                 self.send_json({"ok": True, "message": "蜂群已停止"})
             except Exception as e:
                 self.send_json({"ok": False, "error": str(e)})
@@ -777,11 +820,11 @@ class DashboardHandler(http.server.BaseHTTPRequestHandler):
 if __name__ == "__main__":
     print(f"🐝 蜂群观测台启动")
     print(f"   项目: {PROJECT_DIR}")
-    print(f"   地址: http://localhost:{PORT}")
+    print(f"   地址: http://localhost:{PORT}（只接受本机访问）")
     print(f"   按 Ctrl+C 停止")
     print()
 
-    server = http.server.HTTPServer(("0.0.0.0", PORT), DashboardHandler)
+    server = http.server.HTTPServer((HOST, PORT), DashboardHandler)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
