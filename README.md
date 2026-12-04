@@ -283,7 +283,7 @@ cp -r /tmp/huashu-skills/huashu-slides ~/.claude/skills/
 
 公众号「花叔」| AI工具与效率提升 | 全网50万+读者
 
-更多项目见 [github.com/alchaincyf](https://github.com/alchaincyf)。作者介绍、代表作品和各平台账号的整理版在[about-author.md](about-author.md)，每周从GitHub主页自动生成，各skill里的作者页也来自它。
+更多项目见 [github.com/alchaincyf](https://github.com/alchaincyf)。不会写代码、想用AI把想法做出来，从[CoderWithAI](https://www.coderwithai.top/)开始。作者介绍、代表作品和各平台账号的整理版在[about-author.md](about-author.md)，每周从GitHub主页自动生成，各skill里的作者页也来自它。
 
 ---
 
