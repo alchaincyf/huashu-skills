@@ -6,7 +6,7 @@
   <sub>动画由 <a href="https://github.com/alchaincyf/huashu-design">huashu-design</a> skill制作</sub>
 </p>
 
-这里是花叔在GitHub上全部开源Skill的总目录，共57个，分三层收录。全部是标准Agent Skills格式（`SKILL.md`），Claude Code / Codex / Kimi Code等支持该格式的agent通用。
+这里是花叔在GitHub上全部开源Skill的总目录，共58个，分三层收录。全部是标准Agent Skills格式（`SKILL.md`），Claude Code / Codex / Kimi Code等支持该格式的agent通用。
 
 > 花叔 | AI Native Coder · 独立开发者 · 全网50万+读者
 > 代表作：小猫补光灯（App Store付费榜Top1）·《一本书玩转DeepSeek》· 女娲Skill生态
@@ -43,7 +43,7 @@ git clone https://github.com/alchaincyf/huashu-design.git ~/.claude/skills/huash
 
 | 层 | 数量 | 是什么 | 怎么装 |
 |---|---|---|---|
-| [旗舰Skills](#旗舰skills) | 21 | 各自深耕一个领域的完整系统，独立仓库 | git clone一条命令 |
+| [旗舰Skills](#旗舰skills) | 22 | 各自深耕一个领域的完整系统，独立仓库 | git clone一条命令 |
 | [人物视角Skills](#人物视角skills) | 14 | 女娲蒸馏的人物思维操作系统，独立仓库 | git clone一条命令 |
 | [内置Skills](#内置skills) | 22 | 轻量内容创作技能+更新检查工具，就在本仓库 | 复制子目录 |
 
@@ -62,6 +62,7 @@ git clone https://github.com/alchaincyf/huashu-design.git ~/.claude/skills/huash
 | AI视频生成（白模驱动，画面可控） | [seedance-skill](https://github.com/alchaincyf/seedance-skill) |
 | 给文章去AI味 | [tramstop-skill](https://github.com/alchaincyf/tramstop-skill)（重装备）或内置[huashu-proofreading](huashu-proofreading/)（轻量） |
 | 公众号文章分发到X Articles / B站专栏 | [dukou](https://github.com/alchaincyf/dukou) |
+| 抖音：拆爆款、分析对标账号、找热点、复盘、发布、AI分身 | [huashu-douyin-kit](https://github.com/alchaincyf/huashu-douyin-kit) |
 | 把某个人的思维方式蒸馏成skill | [nuwa-skill](https://github.com/alchaincyf/nuwa-skill) |
 | 优化、进化一个已有的skill | [darwin-skill](https://github.com/alchaincyf/darwin-skill) |
 | 诊断prompt / skill为什么不好使 | [freud-skill](https://github.com/alchaincyf/freud-skill) |
@@ -121,6 +122,7 @@ git clone https://github.com/alchaincyf/huashu-design.git ~/.claude/skills/huash
 | [tramstop-skill](https://github.com/alchaincyf/tramstop-skill) | ![](https://img.shields.io/github/stars/alchaincyf/tramstop-skill?style=flat&label=%E2%98%85) | 电车站.skill：证据驱动的去AI味，四层AI味模型+真实素材注入，来自四版本盲测实验 |
 | [dukou](https://github.com/alchaincyf/dukou) | ![](https://img.shields.io/github/stars/alchaincyf/dukou?style=flat&label=%E2%98%85) | 渡口：公众号文章一键渡到X Articles / B站专栏，Chrome插件+本地桥+skill（⚠️ skill在`skill/dukou/`子目录，按[复制子目录方式](#安装指南)安装） |
 | [x-mentor-skill](https://github.com/alchaincyf/x-mentor-skill) | ![](https://img.shields.io/github/stars/alchaincyf/x-mentor-skill?style=flat&label=%E2%98%85) | X导师：蒸馏6位顶级X创作者方法论+开源算法数据，完整的选题-写作-增长手册 |
+| [huashu-douyin-kit](https://github.com/alchaincyf/huashu-douyin-kit) | ![](https://img.shields.io/github/stars/alchaincyf/huashu-douyin-kit?style=flat&label=%E2%98%85) | 抖音百宝箱：基于抖音开放CLI，照妖镜、丢链接拆爆款、对标账号分析、关键词热点、作品复盘、发布到投稿前、AI分身 |
 
 ### 阅读
 

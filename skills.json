@@ -879,6 +879,24 @@
       "keywords": [],
       "curated": false,
       "version": "1.1.0"
+    },
+    {
+      "name": "huashu-douyin-kit",
+      "layer": "flagship",
+      "category": "写作与分发",
+      "repo": "huashu-douyin-kit",
+      "subdir": null,
+      "summary": "抖音百宝箱：基于抖音开放CLI，照妖镜、丢链接拆爆款、对标账号分析、关键词热点、作品复盘、发布到投稿前、AI分身",
+      "keywords": [
+        "抖音",
+        "短视频",
+        "拆解",
+        "对标账号",
+        "热点",
+        "复盘",
+        "AI分身"
+      ],
+      "version": "1.0.0"
     }
   ],
   "not_skills": [
