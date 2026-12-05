@@ -1,5 +1,7 @@
 # huashu-skills · 花叔开源Skills总目录
 
+> 🌐 **官方图文指南 & 安装速查**：[中文指南 →](https://www.huasheng.ai/skills/huashu-skills/?utm_source=github&utm_medium=readme&utm_campaign=huashu-skills) ｜ [English Guide →](https://www.huasheng.ai/en/skills/huashu-skills/?utm_source=github&utm_medium=readme&utm_campaign=huashu-skills)
+
 <p align="center">
   <img src="assets/hero.gif" alt="huashu-skills Hero Animation" />
   <br/>
