@@ -241,6 +241,8 @@ git clone --depth 1 https://github.com/alchaincyf/huashu-skills.git /tmp/huashu-
 cp -r /tmp/huashu-skills/huashu-slides ~/.claude/skills/
 ```
 
+> **唯一来源**：只认GitHub上`alchaincyf`账号下的仓库。其他账号下的同名skill不是我发布的，内容我没有核对过。
+
 三点通用说明：
 
 - 装完重启agent会话即生效
