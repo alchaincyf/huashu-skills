@@ -8,7 +8,7 @@
   <sub>动画由 <a href="https://github.com/alchaincyf/huashu-design">huashu-design</a> skill制作</sub>
 </p>
 
-这里是花叔在GitHub上全部开源Skill的总目录，共58个，分三层收录。全部是标准Agent Skills格式（`SKILL.md`），Claude Code / Codex / Kimi Code等支持该格式的agent通用。
+这里是花叔在GitHub上全部开源Skill的总目录，共59个，分三层收录。全部是标准Agent Skills格式（`SKILL.md`），Claude Code / Codex / Kimi Code等支持该格式的agent通用。
 
 > 花叔 | AI Native Coder · 独立开发者 · 全网50万+读者
 > 代表作：小猫补光灯（App Store付费榜Top1）·《一本书玩转DeepSeek》· 女娲Skill生态
@@ -19,7 +19,7 @@
 - [30秒上手](#30秒上手)
 - [全景一览](#全景一览)
 - [按需求找Skill](#按需求找skill)
-- [旗舰Skills](#旗舰skills)（21个独立仓库）
+- [旗舰Skills](#旗舰skills)（23个独立仓库）
 - [人物视角Skills](#人物视角skills)（14个独立仓库）
 - [内置Skills](#内置skills)（22个，本仓库）
 - [安装指南](#安装指南)
@@ -45,7 +45,7 @@ git clone https://github.com/alchaincyf/huashu-design.git ~/.claude/skills/huash
 
 | 层 | 数量 | 是什么 | 怎么装 |
 |---|---|---|---|
-| [旗舰Skills](#旗舰skills) | 22 | 各自深耕一个领域的完整系统，独立仓库 | git clone一条命令 |
+| [旗舰Skills](#旗舰skills) | 23 | 各自深耕一个领域的完整系统，独立仓库 | git clone一条命令 |
 | [人物视角Skills](#人物视角skills) | 14 | 女娲蒸馏的人物思维操作系统，独立仓库 | git clone一条命令 |
 | [内置Skills](#内置skills) | 22 | 轻量内容创作技能+更新检查工具，就在本仓库 | 复制子目录 |
 
@@ -73,12 +73,13 @@ git clone https://github.com/alchaincyf/huashu-design.git ~/.claude/skills/huash
 | 微信读书荐书、书单、读书笔记 | [huashu-weread](https://github.com/alchaincyf/huashu-weread) |
 | 借乔布斯 / 芒格 / 费曼……的视角思考 | [人物视角Skills](#人物视角skills)任选一位 |
 | 选题、大纲、审校、配图等内容创作流水线 | [内置Skills](#内置skills) |
+| 做一块电路板、一个小硬件，或者把一幅画做成电路板 | [huashu-hardware](https://github.com/alchaincyf/huashu-hardware) |
 | 让agent操控Mac原生app、截窗口取证、做桌面客户端实测 | [huashu-mac-use](https://github.com/alchaincyf/huashu-mac-use) |
 | 检查装过的skill有没有新版本 | 内置[huashu-skill-updater](huashu-skill-updater/) |
 
 ## 旗舰Skills
 
-21个独立仓库，每个都是完整系统。安装：`git clone https://github.com/alchaincyf/<仓库名>.git ~/.claude/skills/<仓库名>`（dukou、mcstomach除外，见表格备注）。
+23个独立仓库，每个都是完整系统。安装：`git clone https://github.com/alchaincyf/<仓库名>.git ~/.claude/skills/<仓库名>`（dukou、mcstomach除外，见表格备注）。
 
 ### 设计与视觉
 
@@ -95,6 +96,12 @@ git clone https://github.com/alchaincyf/huashu-design.git ~/.claude/skills/huash
 | 仓库 | Stars | 一句话 |
 |---|---|---|
 | [huashu-mac-use](https://github.com/alchaincyf/huashu-mac-use) | ![](https://img.shields.io/github/stars/alchaincyf/huashu-mac-use?style=flat&label=%E2%98%85) | 让agent操控Mac上没有API的原生app：探测选层（CDP / AX / 坐标 / 像素），读后台写过闸不打扰用户，每步回读取证，收工回流进档案；Swift内核+CDP工具，任意runtime可装 |
+
+### 硬件
+
+| Skill | Stars | 干什么的 |
+|---|---|---|
+| [huashu-hardware](https://github.com/alchaincyf/huashu-hardware) | ![](https://img.shields.io/github/stars/alchaincyf/huashu-hardware?style=flat&label=%E2%98%85) | 把一句话想法做成能下单的硬件：定外观、用嘉立创EDA画电路板、配3D打印外壳、在网页里先玩一遍、出一页下单说明；也能把名画、照片做成电路板 |
 
 ### 数据与文档
 

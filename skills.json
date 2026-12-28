@@ -897,6 +897,27 @@
         "AI分身"
       ],
       "version": "1.1.0"
+    },
+    {
+      "name": "huashu-hardware",
+      "layer": "flagship",
+      "category": "硬件",
+      "repo": "huashu-hardware",
+      "subdir": null,
+      "summary": "把一句话想法做成能下单的硬件：定外观、用嘉立创EDA画电路板、配3D打印外壳、在网页里先玩一遍、出一页下单说明；也能把名画、照片做成电路板",
+      "keywords": [
+        "硬件",
+        "电路板",
+        "PCB",
+        "嘉立创EDA",
+        "EasyEDA",
+        "外壳",
+        "3D打印",
+        "模拟运行",
+        "打样",
+        "名画"
+      ],
+      "version": "1.0.0"
     }
   ],
   "not_skills": [
